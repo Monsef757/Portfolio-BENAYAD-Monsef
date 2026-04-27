@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth *)",
+      "Bash(git push *)",
+      "Skill(update-config)",
+      "Bash(bash -c 'git add . && git diff --cached --quiet && echo \"nothing to commit\" || \\(git commit -m \"Auto-save: $\\(date +\\\\\"%Y-%m-%d %H:%M:%S\\\\\"\\)\" && git push origin main\\)')"
+    ]
+  }
+}
