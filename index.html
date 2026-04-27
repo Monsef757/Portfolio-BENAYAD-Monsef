@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monsef BENAYAD — Portfolio SISR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ════════════════════════════════════════
+       RESET & BASE
+    ════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --black:   #edf4ff;
+      --gray-900:#ffffff;
+      --gray-800:#e4eef9;
+      --gray-700:#ccddf3;
+      --gray-600:#a3c0e0;
+      --gray-500:#6090bf;
+      --gray-400:#3a6fa8;
+      --gray-300:#1a4d8c;
+      --gray-200:#0e3370;
+      --gray-100:#071d50;
+      --gray-50: #040e30;
+      --white:   #071d50;
+
+      --font-main: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --nav-h: 64px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background: var(--black);
+      color: var(--gray-100);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ════════════════════════════════════════
+       SCROLLBAR
+    ════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gray-600); border-radius: 3px; }
+
+    /* ════════════════════════════════════════
+       NAVIGATION
+    ════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      background: rgba(237, 244, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gray-700);
+      transition: background var(--transition);
+    }
+
+    .nav-brand {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-brand::before {
+      content: '>';
+      color: var(--gray-500);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      transition: color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+      background: var(--gray-800);
+    }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 1.5px;
+      background: var(--gray-200);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--gray-900);
+      border-bottom: 1px solid var(--gray-800);
+      z-index: 999;
+      padding: 1rem 4vw 1.5rem;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      padding: 0.65rem 0.75rem;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-mobile a:hover,
+    .nav-mobile a.active {
+      color: var(--white);
+      background: var(--gray-800);
+    }
+
+    /* ════════════════════════════════════════
+       PAGES (SPA)
+    ════════════════════════════════════════ */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      animation: pageIn 0.35s ease both;
+    }
+
+    .page.active { display: block; }
+
+    #page-home {
+      display: none;
+      min-height: 100vh;
+      padding-top: 0;
+    }
+
+    #page-home.active { display: flex; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ════════════════════════════════════════
+       SECTION WRAPPER
+    ════════════════════════════════════════ */
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5rem 4vw;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gray-600);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--gray-500);
+    }
+
+    /* ════════════════════════════════════════
+       DIVIDER
+    ════════════════════════════════════════ */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--gray-800);
+    }
+
+    /* ════════════════════════════════════════
+       1. HOME
+    ════════════════════════════════════════ */
+    #page-home {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Constellation canvas */
+    #constellation-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Vignette edges */
+    .home-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse 110% 110% at 50% 50%, transparent 40%, rgba(237,244,255,0.65) 100%);
+    }
+
+    /* Scan line */
+    .home-scan {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.12), transparent);
+      animation: scan 9s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes scan {
+      0%   { top: -2px; }
+      100% { top: 100%; }
+    }
+
+    .home-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      padding: 0 4vw;
+      text-align: center;
+    }
+
+    .home-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      background: var(--gray-900);
+      border: 1px solid var(--gray-700);
+      border-radius: 3px;
+      padding: 0.35rem 0.85rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .home-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      animation: blink 1.8s ease infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity:1; } 50% { opacity:0.25; }
+    }
+
+    .home-heading {
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .home-heading .name {
+      display: block;
+      color: var(--white);
+    }
+
+    .home-heading .role {
+      display: block;
+      color: var(--gray-500);
+      font-weight: 300;
+    }
+
+    .home-sub {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: var(--gray-400);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .home-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .home-linkedin {
+      position: absolute;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+
+    .home-linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gray-400);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--gray-700);
+      border-radius: 4px;
+      padding: 0.5rem 1.1rem;
+      text-decoration: none;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .home-linkedin-btn:hover {
+      color: var(--white);
+      border-color: var(--gray-400);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .home-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: color var(--transition);
+      z-index: 1;
+    }
+
+    .home-scroll:hover { color: var(--gray-400); }
+
+    .scroll-bar {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gray-600), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%,100% { opacity:1; } 50% { opacity:0.3; }
+    }
+
+    /* ════════════════════════════════════════
+       BUTTONS
+    ════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 4px;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: #edf4ff;
+    }
+
+    .btn-white:hover {
+      background: var(--gray-200);
+      color: #edf4ff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(7,29,80,0.2);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gray-300);
+      border: 1px solid var(--gray-600);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gray-400);
+      color: var(--white);
+      background: rgba(163,192,224,0.2);
+    }
+
+    /* ════════════════════════════════════════
+       2. ABOUT
+    ════════════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.975rem;
+      color: var(--gray-300);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p strong { color: var(--white); font-weight: 600; }
+
+    .about-text p:last-of-type { margin-bottom: 2rem; }
+
+    .about-highlight {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-left: 3px solid var(--gray-400);
+      border-radius: 4px;
+      padding: 1.2rem 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gray-400);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .about-highlight strong {
+      color: var(--gray-200);
+      font-weight: 500;
+    }
+
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-card {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 6px;
+      padding: 1.4rem;
+      transition: border-color var(--transition);
+    }
+
+    .about-card:hover { border-color: var(--gray-600); }
+
+    .about-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 0.6rem;
+    }
+
+    .about-card-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-100);
+    }
+
+    .about-card-sub {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 0.2rem;
+    }
+
+    .interests-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      background: var(--gray-800);
+      color: var(--gray-300);
+      border: 1px solid var(--gray-700);
+      border-radius: 3px;
+    }
+
+    /* ════════════════════════════════════════
+       3. COMPÉTENCES
+    ════════════════════════════════════════ */
+    .skills-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    .skill-category-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .skill-category-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-800);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--gray-800);
+      border: 1px solid var(--gray-800);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .skill-card {
+      background: var(--gray-900);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: background var(--transition);
+    }
+
+    .skill-card:hover { background: var(--gray-800); }
+
+    .skill-card-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gray-100);
+    }
+
+    .skill-level {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .skill-level-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--gray-600);
+      letter-spacing: 0.06em;
+    }
+
+    .skill-bar-track {
+      height: 2px;
+      background: var(--gray-800);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-card:hover .skill-bar-track { background: var(--gray-700); }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--gray-300);
+      border-radius: 2px;
+      transform-origin: left;
+      animation: barGrow 1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 0.15rem 0.5rem;
+      background: var(--gray-800);
+      color: var(--gray-400);
+      border-radius: 2px;
+    }
+
+    .skill-card:hover .skill-tag { background: var(--gray-700); }
+
+    /* ════════════════════════════════════════
+       4. PROJETS
+    ════════════════════════════════════════ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition);
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .project-card:hover {
+      border-color: var(--gray-600);
+      transform: translateY(-3px);
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray-600);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--gray-400);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--gray-800);
+      color: var(--gray-400);
+      border: 1px solid var(--gray-700);
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .project-card:hover .project-tag {
+      background: var(--gray-700);
+      border-color: var(--gray-600);
+    }
+
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray-500);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      align-self: flex-end;
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-link::after { content: '→'; }
+    .project-card:hover .project-link { color: var(--gray-200); }
+
+    /* ════════════════════════════════════════
+       5. PARCOURS (TIMELINE)
+    ════════════════════════════════════════ */
+    .timeline {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 120px 24px 1fr;
+      gap: 0 1.5rem;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--gray-600);
+      letter-spacing: 0.08em;
+      text-align: right;
+      padding-top: 2px;
+      line-height: 1.5;
+    }
+
+    .tl-axis {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tl-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      border: 2px solid var(--gray-500);
+      background: var(--black);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .tl-item:hover .tl-dot {
+      border-color: var(--white);
+      background: var(--white);
+    }
+
+    .tl-item:first-child .tl-dot {
+      border-color: var(--gray-200);
+    }
+
+    .tl-line {
+      width: 1px;
+      flex: 1;
+      background: var(--gray-800);
+      margin: 5px 0;
+      min-height: 36px;
+    }
+
+    .tl-item:last-child .tl-line { display: none; }
+
+    .tl-body {
+      padding-bottom: 2.5rem;
+    }
+
+    .tl-type {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 0.3rem;
+    }
+
+    .tl-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+      line-height: 1.3;
+    }
+
+    .tl-org {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gray-400);
+      margin-bottom: 0.6rem;
+    }
+
+    .tl-desc {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      line-height: 1.75;
+    }
+
+    .tl-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .tl-skill {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 0.18rem 0.55rem;
+      background: var(--gray-900);
+      color: var(--gray-400);
+      border: 1px solid var(--gray-800);
+      border-radius: 3px;
+    }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--gray-900);
+      border-top: 1px solid var(--gray-800);
+      padding: 3rem 4vw;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gray-400);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-brand span { color: var(--gray-200); }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray-600);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gray-500);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+
+    .footer-link:hover { color: var(--gray-200); }
+
+    /* ════════════════════════════════════════
+       ANIMATIONS UTILITAIRES
+    ════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .tl-item { grid-template-columns: 90px 20px 1fr; gap: 0 1rem; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .section-inner { padding: 3.5rem 5vw; }
+      .section-title { margin-bottom: 2.5rem; }
+
+      .home-grid { background-size: 32px 32px; }
+      .home-heading { font-size: 2.2rem; }
+
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+
+      .tl-item { grid-template-columns: 72px 16px 1fr; gap: 0 0.75rem; }
+      .tl-date { font-size: 0.58rem; }
+      .tl-dot { width: 7px; height: 7px; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+
+      .about-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-sidebar { grid-template-columns: 1fr; }
+    }
+
+    /* ════════════════════════════════════════
+       6. CONTACT
+    ════════════════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      text-decoration: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    a.contact-card:hover {
+      border-color: var(--gray-600);
+      background: var(--gray-800);
+    }
+
+    .contact-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: var(--gray-800);
+      border: 1px solid var(--gray-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gray-300);
+      transition: background var(--transition);
+    }
+
+    a.contact-card:hover .contact-card-icon {
+      background: var(--gray-700);
+    }
+
+    .contact-card-content {}
+
+    .contact-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-card-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-100);
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--gray-900);
+      border: 1px solid var(--gray-800);
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+    }
+
+    .contact-form-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-form-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gray-500);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--gray-800);
+      border: 1px solid var(--gray-700);
+      border-radius: 4px;
+      color: var(--gray-100);
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      padding: 0.7rem 1rem;
+      outline: none;
+      transition: border-color var(--transition);
+      width: 100%;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--gray-600);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gray-400);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      justify-content: center;
+    }
+
+    .form-notice {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--gray-600);
+      text-align: center;
+      margin-top: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Formspree feedback */
+    .fs-success {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      font-size: 0.88rem;
+      color: var(--gray-300);
+      margin-bottom: 1.2rem;
+    }
+
+    .fs-success[style*="display: block"] { display: flex; }
+
+    .fs-error-global {
+      background: rgba(255, 80, 80, 0.08);
+      border: 1px solid rgba(255, 80, 80, 0.3);
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      color: #ff8080;
+      margin-bottom: 1rem;
+    }
+
+    .fs-error-global:empty { display: none; }
+
+    .fs-field-error {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: #ff8080;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .fs-field-error:empty { display: none; }
+
+    [data-fs-submit-btn]:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* ════════════════════════════════════════
+       CHAT WIDGET IA
+    ════════════════════════════════════════ */
+    .chat-widget {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    .chat-panel {
+      width: 360px;
+      height: 490px;
+      background: var(--gray-900);
+      border: 1px solid var(--gray-700);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(7,29,80,0.15);
+      transform-origin: bottom right;
+      animation: chatOpen 0.28s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .chat-panel.hidden { display: none; }
+
+    @keyframes chatOpen {
+      from { opacity: 0; transform: scale(0.88) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .chat-header {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--gray-800);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gray-800);
+      border: 1px solid var(--gray-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--gray-200);
+      letter-spacing: 0.04em;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .chat-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: 1px; right: 1px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 2px solid var(--gray-900);
+    }
+
+    .chat-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-100);
+    }
+
+    .chat-status {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: #4ade80;
+      letter-spacing: 0.06em;
+    }
+
+    .chat-close-btn {
+      background: none;
+      border: none;
+      color: var(--gray-500);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      line-height: 1;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .chat-close-btn:hover { color: var(--gray-200); background: var(--gray-800); }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gray-700) transparent;
+    }
+
+    .chat-msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+      animation: msgIn 0.2s ease both;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-msg.bot  { align-self: flex-start; }
+    .chat-msg.user { align-self: flex-end; }
+
+    .chat-bubble {
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg.bot  .chat-bubble {
+      background: var(--gray-800);
+      color: var(--gray-100);
+      border-bottom-left-radius: 3px;
+    }
+
+    .chat-msg.user .chat-bubble {
+      background: var(--gray-300);
+      color: #edf4ff;
+      border-bottom-right-radius: 3px;
+    }
+
+    .chat-typing-wrap {
+      align-self: flex-start;
+      animation: msgIn 0.2s ease both;
+    }
+
+    .chat-typing {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.65rem 0.9rem;
+      background: var(--gray-800);
+      border-radius: 10px;
+      border-bottom-left-radius: 3px;
+      width: fit-content;
+    }
+
+    .chat-typing span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gray-500);
+      animation: typingDot 1.2s ease infinite;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+      30%  { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .chat-input-area {
+      padding: 0.7rem 0.9rem;
+      border-top: 1px solid var(--gray-800);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #chat-input {
+      flex: 1;
+      background: var(--gray-800);
+      border: 1px solid var(--gray-700);
+      border-radius: 6px;
+      color: var(--gray-100);
+      font-family: var(--font-main);
+      font-size: 0.83rem;
+      padding: 0.55rem 0.85rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    #chat-input::placeholder { color: var(--gray-600); }
+    #chat-input:focus { border-color: var(--gray-500); }
+
+    .chat-send {
+      width: 36px;
+      height: 36px;
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .chat-send:hover { background: var(--gray-100); }
+    .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .chat-toggle-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      color: #edf4ff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(7,29,80,0.25);
+      transition: transform var(--transition), box-shadow var(--transition);
+      flex-shrink: 0;
+    }
+
+    .chat-toggle-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 30px rgba(7,29,80,0.35);
+    }
+
+    .chat-notif {
+      position: absolute;
+      top: -3px; right: -3px;
+      width: 14px; height: 14px;
+      background: #f87171;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      animation: notifPulse 2s ease infinite;
+    }
+
+    @keyframes notifPulse {
+      0%, 100% { transform: scale(1); }
+      50%  { transform: scale(1.2); }
+    }
+
+    @media (max-width: 480px) {
+      .chat-widget { bottom: 1rem; right: 1rem; }
+      .chat-panel { width: calc(100vw - 2rem); height: 420px; }
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 1.4rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav id="navbar">
+    <div class="nav-brand">BENAYAD Monsef</div>
+
+    <ul class="nav-links">
+      <li><a data-page="home"     class="active" onclick="nav(this,'home')">Accueil</a></li>
+      <li><a data-page="about"    onclick="nav(this,'about')">À propos</a></li>
+      <li><a data-page="skills"   onclick="nav(this,'skills')">Compétences</a></li>
+      <li><a data-page="projects" onclick="nav(this,'projects')">Projets</a></li>
+      <li><a data-page="parcours" onclick="nav(this,'parcours')">Parcours</a></li>
+      <li><a data-page="contact"  onclick="nav(this,'contact')">Contact</a></li>
+    </ul>
+
+    <div class="nav-toggle" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div class="nav-mobile" id="mobile-menu">
+    <a data-page="home"     onclick="nav(this,'home');closeMenu()">Accueil</a>
+    <a data-page="about"    onclick="nav(this,'about');closeMenu()">À propos</a>
+    <a data-page="skills"   onclick="nav(this,'skills');closeMenu()">Compétences</a>
+    <a data-page="projects" onclick="nav(this,'projects');closeMenu()">Projets</a>
+    <a data-page="parcours" onclick="nav(this,'parcours');closeMenu()">Parcours</a>
+    <a data-page="contact"  onclick="nav(this,'contact');closeMenu()">Contact</a>
+  </div>
+
+  <!-- ═══════════════════ PAGE : ACCUEIL ═══════════════════ -->
+  <section id="page-home" class="page active">
+    <canvas id="constellation-canvas"></canvas>
+    <div class="home-vignette"></div>
+    <div class="home-scan"></div>
+
+    <div class="home-content">
+      <div class="home-eyebrow">BTS SIO — Option SISR · 2024–2026</div>
+
+      <h1 class="home-heading">
+        <span class="name">Monsef BENAYAD</span>
+        <span class="role">Futur expert en infrastructures<br>réseaux &amp; systèmes</span>
+      </h1>
+
+      <p class="home-sub">
+        Passionné par l'administration système, la virtualisation et la cybersécurité. En formation pour maîtriser les infrastructures IT de demain.
+      </p>
+
+      <div class="home-cta">
+        <a class="btn btn-white" onclick="nav(null,'about');return false;" href="#">Découvrir mon profil</a>
+        <a class="btn btn-ghost" onclick="nav(null,'projects');return false;" href="#">Voir mes projets</a>
+      </div>
+    </div>
+
+    <div class="home-scroll" onclick="nav(null,'about')">
+      <div class="scroll-bar"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PAGE : À PROPOS ═══════════════════ -->
+  <section id="page-about" class="page">
+    <div class="section-inner">
+      <p class="section-label">01 — à propos</p>
+      <h2 class="section-title">Qui suis-je <em>?</em></h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Je suis <strong>Monsef BENAYAD</strong>, étudiant en deuxième année de <strong>BTS SIO option SISR</strong> (Solutions d'Infrastructure, Systèmes et Réseaux). Depuis mes premiers pas en informatique, j'ai développé une passion profonde pour tout ce qui touche aux réseaux, aux systèmes et à la sécurité.
+          </p>
+          <p>
+            Mon parcours m'a conduit à explorer l'<strong>administration système</strong> sous Linux et Windows, la <strong>virtualisation</strong> avec des outils comme VMware et Proxmox, ainsi que la conception d'architectures réseau performantes et sécurisées.
+          </p>
+          <p>
+            La <strong>cybersécurité</strong> est au cœur de mes intérêts : comprendre les menaces pour mieux les anticiper, mettre en place des politiques de sécurité robustes, et pratiquer via des plateformes de CTF comme Root-Me et TryHackMe.
+          </p>
+
+          <div class="about-highlight">
+            <strong>$ whoami</strong><br />
+            Étudiant SISR · Administrateur systèmes &amp; réseaux en devenir<br />
+            Disponible pour stage ou alternance · Région Île-de-France
+          </div>
+
+          <a class="btn btn-ghost" onclick="nav(null,'skills');return false;" href="#">Voir mes compétences →</a>
+        </div>
+
+        <div class="about-sidebar">
+          <div class="about-card">
+            <div class="about-card-label">Formation</div>
+            <div class="about-card-value">BTS SIO — SISR</div>
+            <div class="about-card-sub">2ème année · 2024–2026</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-label">Localisation</div>
+            <div class="about-card-value">France</div>
+            <div class="about-card-sub">Mobilité nationale</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-label">Statut</div>
+            <div class="about-card-value">Alternant / Stagiaire</div>
+            <div class="about-card-sub">Disponible dès juillet 2026</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-label">Langues</div>
+            <div class="about-card-value">Français · Anglais</div>
+            <div class="about-card-sub">Natif · Niveau B2 (technique)</div>
+          </div>
+          <div class="about-card" style="grid-column: 1 / -1;">
+            <div class="about-card-label">Centres d'intérêt</div>
+            <div class="interests-list">
+              <span class="chip">Linux</span>
+              <span class="chip">CTF</span>
+              <span class="chip">Virtualisation</span>
+              <span class="chip">Cybersécurité</span>
+              <span class="chip">Cloud</span>
+              <span class="chip">Scripting Bash</span>
+              <span class="chip">Domotique</span>
+              <span class="chip">Open Source</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ═══════════════════ PAGE : COMPÉTENCES ═══════════════════ -->
+  <section id="page-skills" class="page">
+    <div class="section-inner">
+      <p class="section-label">02 — compétences</p>
+      <h2 class="section-title">Stack <em>technique</em></h2>
+
+      <div class="skills-categories">
+
+        <!-- Systèmes -->
+        <div>
+          <h3 class="skill-category-title">Systèmes d'exploitation</h3>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-card-name">Linux (Debian)</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Avancé</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Shell</span><span class="skill-tag">Systemd</span><span class="skill-tag">LVM</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Linux (Ubuntu / RHEL)</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">UFW</span><span class="skill-tag">Apt</span><span class="skill-tag">SSH</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Windows Server</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:72%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">AD DS</span><span class="skill-tag">GPO</span><span class="skill-tag">DNS/DHCP</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Windows 10/11</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Avancé</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Déploiement</span><span class="skill-tag">Support N2</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Bash Scripting</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Automatisation</span><span class="skill-tag">Cron</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">PowerShell</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Notions</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:45%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Scripts AD</span><span class="skill-tag">Audit</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réseaux -->
+        <div>
+          <h3 class="skill-category-title">Réseaux &amp; Protocoles</h3>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-card-name">Cisco IOS</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:68%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Packet Tracer</span><span class="skill-tag">CLI</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Routage &amp; Commutation</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">OSPF</span><span class="skill-tag">RIP</span><span class="skill-tag">STP</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">VLAN &amp; Trunking</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:72%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">802.1Q</span><span class="skill-tag">Inter-VLAN</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">TCP/IP · DNS · DHCP</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Avancé</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">IPv4</span><span class="skill-tag">Sous-réseaux</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Wireshark</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Analyse trafic</span><span class="skill-tag">Filtres</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">VPN &amp; Tunnels</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Notions</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">OpenVPN</span><span class="skill-tag">IPSec</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Virtualisation -->
+        <div>
+          <h3 class="skill-category-title">Virtualisation &amp; Cloud</h3>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-card-name">VMware Workstation</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Avancé</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Snapshots</span><span class="skill-tag">NAT</span><span class="skill-tag">Bridged</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Proxmox VE</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:68%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">KVM</span><span class="skill-tag">LXC</span><span class="skill-tag">Backup</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">VirtualBox</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Avancé</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Réseaux internes</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Docker</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Notions</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:42%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Containers</span><span class="skill-tag">Images</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Microsoft Azure</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Notions</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:40%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">VM</span><span class="skill-tag">AZ-900</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">GNS3 / EVE-NG</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:58%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Lab réseau</span><span class="skill-tag">Simulation</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sécurité -->
+        <div>
+          <h3 class="skill-category-title">Sécurité &amp; Outils</h3>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-card-name">PfSense / Firewall</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:66%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Règles</span><span class="skill-tag">NAT</span><span class="skill-tag">IDS/IPS</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Nmap &amp; Scan réseau</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Audit</span><span class="skill-tag">Ports</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">Active Directory</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Intermédiaire</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">GPO</span><span class="skill-tag">OU</span><span class="skill-tag">Délégation</span></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">CTF &amp; Pentest</div>
+              <div class="skill-level">
+                <div class="skill-level-label">Débutant</div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" style="width:38%"></div></div>
+              </div>
+              <div class="skill-tags"><span class="skill-tag">Root-Me</span><span class="skill-tag">TryHackMe</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ═══════════════════ PAGE : PROJETS ═══════════════════ -->
+  <section id="page-projects" class="page">
+    <div class="section-inner">
+      <p class="section-label">03 — projets</p>
+      <h2 class="section-title">Réalisations <em>&amp; études de cas</em></h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-num">PRJ-001</div>
+          </div>
+          <h3 class="project-title">Déploiement d'un pare-feu PfSense</h3>
+          <p class="project-desc">
+            Mise en place d'un pare-feu PfSense sur un environnement virtualisé. Configuration de règles de filtrage, segmentation VLAN et mise en place d'un portail captif pour le réseau invité.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">PfSense</span>
+            <span class="project-tag">VLAN</span>
+            <span class="project-tag">Firewall</span>
+            <span class="project-tag">VirtualBox</span>
+          </div>
+          <span class="project-link">Voir le projet</span>
+        </div>
+
+        <div class="project-card" style="animation-delay:.07s">
+          <div class="project-card-header">
+            <div class="project-num">PRJ-002</div>
+          </div>
+          <h3 class="project-title">Infrastructure Active Directory</h3>
+          <p class="project-desc">
+            Déploiement d'un domaine Windows Server 2022 avec AD DS, configuration des GPO, création d'unités organisationnelles et politique de sécurité des mots de passe.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Windows Server 2022</span>
+            <span class="project-tag">Active Directory</span>
+            <span class="project-tag">GPO</span>
+            <span class="project-tag">DNS</span>
+          </div>
+          <span class="project-link">Voir le projet</span>
+        </div>
+
+        <div class="project-card" style="animation-delay:.14s">
+          <div class="project-card-header">
+            <div class="project-num">PRJ-003</div>
+          </div>
+          <h3 class="project-title">Réseau d'entreprise simulé</h3>
+          <p class="project-desc">
+            Conception et simulation d'une architecture réseau multi-sites avec Cisco Packet Tracer. Mise en place du routage inter-VLAN, du protocole OSPF et de l'agrégation de liens.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Cisco Packet Tracer</span>
+            <span class="project-tag">OSPF</span>
+            <span class="project-tag">VLAN</span>
+            <span class="project-tag">Inter-VLAN Routing</span>
+          </div>
+          <span class="project-link">Voir le projet</span>
+        </div>
+
+        <div class="project-card" style="animation-delay:.21s">
+          <div class="project-card-header">
+            <div class="project-num">PRJ-004</div>
+          </div>
+          <h3 class="project-title">Serveur de supervision Zabbix</h3>
+          <p class="project-desc">
+            Installation et configuration d'un serveur de supervision Zabbix sur Debian. Surveillance d'hôtes Windows et Linux, création de dashboards et alertes par email.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Zabbix</span>
+            <span class="project-tag">Debian</span>
+            <span class="project-tag">SNMP</span>
+            <span class="project-tag">Monitoring</span>
+          </div>
+          <span class="project-link">Voir le projet</span>
+        </div>
+
+        <div class="project-card" style="animation-delay:.28s">
+          <div class="project-card-header">
+            <div class="project-num">PRJ-005</div>
+          </div>
+          <h3 class="project-title">Infrastructure Proxmox de lab</h3>
+          <p class="project-desc">
+            Mise en place d'un hyperviseur Proxmox VE sur un serveur physique pour créer un environnement de lab personnel. Déploiement de VMs Debian, Windows Server et conteneurs LXC.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Proxmox VE</span>
+            <span class="project-tag">KVM</span>
+            <span class="project-tag">LXC</span>
+            <span class="project-tag">Debian</span>
+          </div>
+          <span class="project-link">Voir le projet</span>
+        </div>
+
+        <div class="project-card" style="animation-delay:.35s">
+          <div class="project-card-header">
+            <div class="project-num">PRJ-006</div>
+          </div>
+          <h3 class="project-title">Script de sauvegarde automatisée</h3>
+          <p class="project-desc">
+            Développement d'un script Bash de sauvegarde incrémentale avec rotation des archives, notification par email et journalisation des opérations dans syslog.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Bash</span>
+            <span class="project-tag">Cron</span>
+            <span class="project-tag">Rsync</span>
+            <span class="project-tag">Linux</span>
+          </div>
+          <span class="project-link">Voir le projet</span>
+        </div>
+
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ═══════════════════ PAGE : PARCOURS ═══════════════════ -->
+  <section id="page-parcours" class="page">
+    <div class="section-inner">
+      <p class="section-label">04 — parcours</p>
+      <h2 class="section-title">Formation <em>&amp; expériences</em></h2>
+
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">2024<br>—<br>2026</div>
+          <div class="tl-axis"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-body">
+            <div class="tl-type">Formation</div>
+            <h3 class="tl-title">BTS SIO — Option SISR</h3>
+            <p class="tl-org">Lycée [Nom du lycée] · France</p>
+            <p class="tl-desc">
+              Formation en alternance spécialisée dans les Solutions d'Infrastructure, Systèmes et Réseaux. Acquisition de compétences en administration système Linux/Windows, virtualisation, architecture réseau, sécurité et cloud.
+            </p>
+            <div class="tl-skills">
+              <span class="tl-skill">Linux</span>
+              <span class="tl-skill">Windows Server</span>
+              <span class="tl-skill">Cisco</span>
+              <span class="tl-skill">Virtualisation</span>
+              <span class="tl-skill">Sécurité réseau</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" style="animation-delay:.1s">
+          <div class="tl-date">Juin<br>2024<br>— Août</div>
+          <div class="tl-axis"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-body">
+            <div class="tl-type">Stage</div>
+            <h3 class="tl-title">Technicien Réseaux &amp; Systèmes</h3>
+            <p class="tl-org">Entreprise [Nom] · Service informatique</p>
+            <p class="tl-desc">
+              Participation à la maintenance du parc informatique, déploiement de postes clients, support utilisateurs niveaux 1 et 2, configuration de switches et travail sur l'infrastructure réseau de l'entreprise.
+            </p>
+            <div class="tl-skills">
+              <span class="tl-skill">Support N1/N2</span>
+              <span class="tl-skill">Déploiement</span>
+              <span class="tl-skill">Cisco Switches</span>
+              <span class="tl-skill">Active Directory</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" style="animation-delay:.2s">
+          <div class="tl-date">2022<br>—<br>2024</div>
+          <div class="tl-axis"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-body">
+            <div class="tl-type">Baccalauréat</div>
+            <h3 class="tl-title">Baccalauréat STI2D</h3>
+            <p class="tl-org">Lycée [Nom] · Spécialité SIN</p>
+            <p class="tl-desc">
+              Spécialité Systèmes d'Information et Numérique. Obtenu avec mention. Premiers projets en programmation, électronique et réseaux. Découverte de l'administration système et des protocoles de communication.
+            </p>
+            <div class="tl-skills">
+              <span class="tl-skill">Mention Bien</span>
+              <span class="tl-skill">Programmation</span>
+              <span class="tl-skill">Réseaux</span>
+              <span class="tl-skill">SIN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" style="animation-delay:.3s">
+          <div class="tl-date">2023</div>
+          <div class="tl-axis"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-body">
+            <div class="tl-type">Stage de découverte</div>
+            <h3 class="tl-title">Observation DSI</h3>
+            <p class="tl-org">Entreprise locale · Service IT</p>
+            <p class="tl-desc">
+              Immersion d'une semaine au sein d'une direction des systèmes d'information. Découverte du métier de technicien réseau et des enjeux de maintenance informatique en milieu professionnel.
+            </p>
+            <div class="tl-skills">
+              <span class="tl-skill">Découverte métier</span>
+              <span class="tl-skill">DSI</span>
+              <span class="tl-skill">Observation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ═══════════════════ PAGE : CONTACT ═══════════════════ -->
+  <section id="page-contact" class="page">
+    <div class="section-inner">
+      <p class="section-label">05 — contact</p>
+      <h2 class="section-title">Prenons <em>contact</em></h2>
+
+      <div class="contact-grid">
+
+        <!-- Informations de contact -->
+        <div class="contact-info">
+
+          <a class="contact-card" href="https://www.linkedin.com/in/monsef-benayad-9391a932b/" target="_blank" rel="noopener">
+            <div class="contact-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="contact-card-content">
+              <div class="contact-card-label">LinkedIn</div>
+              <div class="contact-card-value">Monsef BENAYAD</div>
+            </div>
+          </a>
+
+          <a class="contact-card" href="mailto:benmon0611@gmail.com">
+            <div class="contact-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-card-content">
+              <div class="contact-card-label">E-mail</div>
+              <div class="contact-card-value">benmon0611@gmail.com</div>
+            </div>
+          </a>
+
+          <a class="contact-card" href="tel:+33698773678">
+            <div class="contact-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-card-content">
+              <div class="contact-card-label">Téléphone</div>
+              <div class="contact-card-value">06 98 77 36 78</div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Formulaire Formspree (Ajax) -->
+        <div class="contact-form-wrap">
+          <div class="contact-form-title">Envoyer un message</div>
+          <div class="contact-form-sub">Je réponds sous 24–48 h.</div>
+
+          <div class="fs-success" data-fs-success>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Message envoyé ! Je vous répondrai dans les plus brefs délais.
+          </div>
+
+          <div class="fs-error-global" data-fs-error></div>
+
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name">Nom</label>
+                <input id="cf-name" type="text" name="name" placeholder="Jean Dupont" required data-fs-field />
+                <span class="fs-field-error" data-fs-error="name"></span>
+              </div>
+              <div class="form-group">
+                <label for="cf-email">E-mail</label>
+                <input id="cf-email" type="email" name="email" placeholder="jean@example.com" required data-fs-field />
+                <span class="fs-field-error" data-fs-error="email"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-subject">Sujet</label>
+              <input id="cf-subject" type="text" name="subject" placeholder="Proposition de stage / alternance…" required data-fs-field />
+              <span class="fs-field-error" data-fs-error="subject"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Bonjour Monsef, je vous contacte au sujet de…" required data-fs-field></textarea>
+              <span class="fs-field-error" data-fs-error="message"></span>
+            </div>
+
+            <button type="submit" class="btn btn-white form-submit" data-fs-submit-btn>Envoyer le message</button>
+            <p class="form-notice">Vos données sont transmises de manière sécurisée via Formspree.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">BENAYAD <span>Monsef</span></div>
+        <div class="footer-copy" style="margin-top:0.4rem">© 2025 · BTS SIO SISR · Tous droits réservés</div>
+      </div>
+
+      <div class="footer-links">
+        <a class="footer-link" onclick="nav(null,'contact');return false;" href="#" style="cursor:pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact
+        </a>
+        <a class="footer-link" href="https://github.com" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a class="footer-link" href="/cdn-cgi/l/email-protection#ee8381809d8b88c08c8b808f978f8aae8b838f8782c08d8183">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span class="__cf_email__" data-cfemail="294446475a4c4f074b4c474850484d694c44484045074a4644">[email&#160;protected]</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ SCRIPT ═══════════════════ -->
+  <!-- ═══════════════════ CHAT WIDGET IA ═══════════════════ -->
+  <div class="chat-widget">
+    <div class="chat-panel hidden" id="chat-panel">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-avatar">IA</div>
+          <div>
+            <div class="chat-name">Assistant Monsef</div>
+            <div class="chat-status">● En ligne</div>
+          </div>
+        </div>
+        <button class="chat-close-btn" onclick="toggleChat()" aria-label="Fermer">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-area">
+        <input id="chat-input" type="text" placeholder="Posez votre question…" autocomplete="off" />
+        <button class="chat-send" id="chat-send-btn" onclick="chatSend()" aria-label="Envoyer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="chat-toggle-btn" id="chat-toggle-btn" onclick="toggleChat()" aria-label="Ouvrir le chat" style="position:relative;">
+      <svg id="chat-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <svg id="chat-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><polyline points="18 15 12 9 6 15"/></svg>
+      <div class="chat-notif" id="chat-notif"></div>
+    </button>
+  </div>
+
+  <!-- Formspree Ajax -->
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#contact-form', formId: 'mwvajjnv' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ── Navigation SPA ──────────────────────────────
+    function nav(el, pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+      // Show target page
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Update active link in desktop nav
+      document.querySelectorAll('.nav-links a, .nav-mobile a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === pageId);
+      });
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      return false;
+    }
+
+    // ── Mobile menu ─────────────────────────────────
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const toggle = document.getElementById('hamburger');
+      const open = menu.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+    }
+
+    function closeMenu() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('mobile-menu');
+      const toggle = document.getElementById('hamburger');
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+
+    // ── Prevent default on all nav links ────────────
+    document.querySelectorAll('nav a, .nav-mobile a').forEach(a => {
+      a.addEventListener('click', e => e.preventDefault());
+    });
+
+    // ── Navbar shadow on scroll ──────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.boxShadow =
+        window.scrollY > 10 ? '0 1px 24px rgba(7,29,80,0.12)' : 'none';
+    });
+
+    // ══════════════════════════════════════════════════
+    // BLOBS FLOTTANTS — fond réactif & décontractant
+    // ══════════════════════════════════════════════════
+    (function () {
+      const canvas = document.getElementById('constellation-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      // Blobs : [rouge, vert, bleu, rayon, opacité-centre]
+      const BLOBS = [
+        { rgb:[147,197,253], r:420, op:0.55 },   // blue-300
+        { rgb:[96, 165,250], r:340, op:0.45 },   // blue-400
+        { rgb:[186,230,253], r:380, op:0.50 },   // sky-200
+        { rgb:[59, 130,246], r:280, op:0.35 },   // blue-500
+        { rgb:[219,234,254], r:310, op:0.60 },   // blue-100
+        { rgb:[125,171,239], r:260, op:0.40 },   // blue-mid
+      ];
+
+      const SPEED       = 0.28;
+      const MOUSE_FORCE = 0.0025;
+      const MOUSE_DIST  = 320;
+      const REPEL_DIST  = 140;
+      const REPEL_FORCE = 1.8;
+
+      let W, H;
+      let mouse = { x: -9999, y: -9999 };
+      let blobs = [];
+
+      function resize() {
+        const p = canvas.parentElement;
+        W = canvas.width  = p.offsetWidth  || window.innerWidth;
+        H = canvas.height = p.offsetHeight || window.innerHeight;
+      }
+
+      function initBlobs() {
+        resize();
+        blobs = BLOBS.map(cfg => {
+          const angle = Math.random() * Math.PI * 2;
+          const spd   = SPEED * (0.5 + Math.random() * 0.6);
+          return {
+            x:  Math.random() * W,
+            y:  Math.random() * H,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            r:  cfg.r,
+            rgb:cfg.rgb,
+            op: cfg.op,
+          };
+        });
+      }
+
+      function update() {
+        blobs.forEach(b => {
+          // Attraction douce vers la souris
+          const dx   = mouse.x - b.x;
+          const dy   = mouse.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < MOUSE_DIST && dist > 1) {
+            b.vx += (dx / dist) * MOUSE_FORCE;
+            b.vy += (dy / dist) * MOUSE_FORCE;
+          }
+
+          // Limitation de vitesse
+          const spd = Math.hypot(b.vx, b.vy);
+          if (spd > SPEED * 2.5) {
+            b.vx = (b.vx / spd) * SPEED * 2.5;
+            b.vy = (b.vy / spd) * SPEED * 2.5;
+          }
+
+          b.x += b.vx;
+          b.y += b.vy;
+
+          // Rebond doux sur les bords
+          const M = b.r * 0.5;
+          if (b.x < -M) b.x = W + M;
+          if (b.x > W + M) b.x = -M;
+          if (b.y < -M) b.y = H + M;
+          if (b.y > H + M) b.y = -M;
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        blobs.forEach(b => {
+          const [r, g, bl] = b.rgb;
+          const g2 = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          g2.addColorStop(0,   `rgba(${r},${g},${bl},${b.op})`);
+          g2.addColorStop(0.45,`rgba(${r},${g},${bl},${(b.op * 0.4).toFixed(2)})`);
+          g2.addColorStop(1,   `rgba(${r},${g},${bl},0)`);
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = g2;
+          ctx.fill();
+        });
+      }
+
+      function loop() {
+        requestAnimationFrame(loop);
+        if (!document.getElementById('page-home').classList.contains('active')) return;
+        update();
+        draw();
+      }
+
+      // Suivi souris
+      document.addEventListener('mousemove', e => {
+        if (!document.getElementById('page-home').classList.contains('active')) return;
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      // Clic : répulsion des blobs proches
+      document.addEventListener('click', e => {
+        if (!document.getElementById('page-home').classList.contains('active')) return;
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        blobs.forEach(b => {
+          const dx   = b.x - cx;
+          const dy   = b.y - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist < REPEL_DIST && dist > 0.5) {
+            const f = (1 - dist / REPEL_DIST) * REPEL_FORCE;
+            b.vx += (dx / dist) * f;
+            b.vy += (dy / dist) * f;
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        resize();
+        blobs.forEach(b => { b.x = Math.random() * W; b.y = Math.random() * H; });
+      });
+
+      // ── Start ────────────────────────────────────────
+      initBlobs();
+      loop();
+    })();
+
+    // ══════════════════════════════════════════════════
+    // CHAT IA
+    // ══════════════════════════════════════════════════
+    (function () {
+      const KB = [
+        {
+          p: ['bonjour', 'salut', 'hello', 'hey', 'bonsoir', 'coucou', 'bjr', 'hi'],
+          r: 'Bonjour ! Je suis l\'assistant virtuel de Monsef BENAYAD.\nPosez-moi vos questions sur ses compétences, projets, formation ou comment le contacter !'
+        },
+        {
+          p: ['qui es', 'qui est', 'présente', 'parle moi', 'c\'est qui', 'about', 'profil', 'tell me'],
+          r: 'Monsef BENAYAD est étudiant en BTS SIO option SISR (Systèmes, Infrastructures & Réseaux).\nPassionné par les réseaux, la virtualisation et la cybersécurité, il est disponible pour une alternance ou un stage dès juillet 2026, en Île-de-France.'
+        },
+        {
+          p: ['competence', 'skill', 'sait faire', 'maitrise', 'connait', 'technologie', 'stack', 'tech', 'outils', 'sait'],
+          r: 'Les principales compétences de Monsef :\n\n• Systèmes : Linux Debian/Ubuntu, Windows Server, Bash\n• Réseaux : Cisco IOS, VLAN, OSPF, TCP/IP, Wireshark\n• Virtualisation : VMware, Proxmox VE, VirtualBox, Docker\n• Sécurité : PfSense, Active Directory, Nmap, CTF'
+        },
+        {
+          p: ['projet', 'realisation', 'travail', 'fait quoi', 'project', 'portfolio', 'travaux'],
+          r: 'Les projets de Monsef :\n\n• PRJ-001 : Pare-feu PfSense avec segmentation VLAN\n• PRJ-002 : Domaine Active Directory Windows Server 2022\n• PRJ-003 : Réseau multi-sites Cisco OSPF\n• PRJ-004 : Supervision Zabbix sur Debian\n• PRJ-005 : Hyperviseur Proxmox de lab personnel\n• PRJ-006 : Script Bash de sauvegarde automatisée'
+        },
+        {
+          p: ['contact', 'joindre', 'appeler', 'email', 'mail', 'telephone', 'phone', 'linkedin', 'ecrire', 'recruter'],
+          r: 'Pour contacter Monsef :\n\n• Email : benmon0611@gmail.com\n• Téléphone : 06 98 77 36 78\n• LinkedIn : Monsef BENAYAD\n\nOu directement via la page Contact du portfolio !'
+        },
+        {
+          p: ['formation', 'etudes', 'bts', 'sisr', 'diplome', 'lycee', 'ecole', 'bac', 'parcours'],
+          r: 'Parcours de Monsef :\n\n• 2024–2026 : BTS SIO option SISR (en cours)\n• Juin–Août 2024 : Stage technicien réseaux & systèmes\n• 2022–2024 : Bac STI2D spécialité SIN — Mention Bien\n• 2023 : Stage d\'observation en DSI'
+        },
+        {
+          p: ['stage', 'alternance', 'disponible', 'embauche', 'recrutement', 'hire', 'emploi', 'poste'],
+          r: 'Monsef est disponible pour une alternance ou un stage dès juillet 2026, en Île-de-France ou avec mobilité nationale.\nN\'hésitez pas à le contacter via la page Contact !'
+        },
+        {
+          p: ['linux', 'debian', 'ubuntu', 'rhel', 'bash', 'shell', 'terminal'],
+          r: 'Linux est le terrain de jeu principal de Monsef ! Niveau avancé sur Debian (Shell, Systemd, LVM) et intermédiaire sur Ubuntu/RHEL. Il gère plusieurs VMs Linux dans son lab Proxmox au quotidien.'
+        },
+        {
+          p: ['cisco', 'reseau', 'vlan', 'ospf', 'routage', 'switch', 'packet tracer', 'gns3'],
+          r: 'En réseaux, Monsef maîtrise :\n• Cisco IOS (CLI)\n• Routage OSPF & RIP\n• VLANs 802.1Q & inter-VLAN routing\n• Commutation & agrégation de liens\n• Simulation via Cisco Packet Tracer et GNS3'
+        },
+        {
+          p: ['cybersecurite', 'securite', 'ctf', 'pentest', 'hacking', 'root-me', 'tryhackme', 'hack', 'piratage'],
+          r: 'La cybersécurité est une vraie passion ! Monsef s\'entraîne sur Root-Me et TryHackMe, pratique l\'analyse réseau avec Wireshark, l\'audit de ports avec Nmap, et gère des firewalls PfSense. En progression constante sur le pentest.'
+        },
+        {
+          p: ['proxmox', 'vmware', 'virtualbox', 'docker', 'virtualisation', 'vm', 'conteneur', 'lxc', 'kvm'],
+          r: 'Monsef a un niveau avancé en virtualisation :\n• VMware Workstation (snapshots, NAT/Bridged)\n• VirtualBox (réseaux internes)\n• Proxmox VE (KVM + LXC, backup)\nIl maintient un lab personnel sous Proxmox avec des VMs Linux et Windows Server.'
+        },
+        {
+          p: ['azure', 'cloud', 'aws', 'microsoft cloud'],
+          r: 'Monsef a des notions sur Microsoft Azure (préparation AZ-900) : gestion de VMs, concepts IaaS/PaaS. Le cloud est un axe qu\'il développe activement dans sa formation SISR.'
+        },
+        {
+          p: ['windows server', 'active directory', 'gpo', 'ad ds', 'domaine'],
+          r: 'Sur Windows Server, Monsef a un niveau intermédiaire : déploiement d\'un domaine AD DS, création d\'OU et de GPO, politiques de mot de passe, DNS/DHCP intégré. Projet réalisé sur Windows Server 2022.'
+        },
+        {
+          p: ['help', 'aide', 'commande', 'menu', 'quoi demander', 'que peux', 'que sais'],
+          r: '📋 Commandes disponibles :\n\n• profil — Qui est Monsef ?\n• compétences — Stack technique\n• projets — Réalisations & études de cas\n• formation — Parcours & diplômes\n• stage — Disponibilité & recherche\n• linux — Compétences Linux/Bash\n• réseaux — Cisco, VLAN, OSPF…\n• virtualisation — VMware, Proxmox…\n• sécurité — Firewall, CTF, Nmap…\n• azure — Cloud Microsoft\n• contact — Email, tél, LinkedIn\n\nTapez un mot-clé ou posez une question !'
+        },
+        {
+          p: ['merci', 'thanks', 'super', 'parfait', 'nickel', 'cool', 'top', 'genial', 'ok'],
+          r: 'Avec plaisir ! N\'hésitez pas si vous avez d\'autres questions sur le profil de Monsef 😊'
+        },
+        {
+          p: ['au revoir', 'bye', 'ciao', 'bientot', 'bonne journee', 'bonne soiree'],
+          r: 'À bientôt ! Bonne visite du portfolio, et n\'hésitez pas à contacter Monsef si son profil vous intéresse !'
+        },
+      ];
+
+      const FALLBACK = [
+        'Je ne suis pas sûr de comprendre. Essayez de me demander les compétences, les projets, la formation ou le contact de Monsef !',
+        'Pouvez-vous reformuler ? Je peux vous parler de ses compétences, projets, parcours ou coordonnées.',
+        'Ce sujet sort de ma base de connaissances. Essayez : "projets", "compétences", "contact" ou "formation" !',
+      ];
+
+      let fbIdx = 0, typing = false, opened = false, welcomed = false;
+
+      function normalize(s) {
+        return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      }
+
+      function getReply(msg) {
+        const n = normalize(msg);
+        for (const item of KB) {
+          if (item.p.some(kw => n.includes(normalize(kw)))) return item.r;
+        }
+        return FALLBACK[fbIdx++ % FALLBACK.length];
+      }
+
+      function addMsg(text, type) {
+        const wrap = document.getElementById('chat-messages');
+        const div = document.createElement('div');
+        div.className = 'chat-msg ' + type;
+        const bbl = document.createElement('div');
+        bbl.className = 'chat-bubble';
+        bbl.textContent = text;
+        div.appendChild(bbl);
+        wrap.appendChild(div);
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      function showTyping() {
+        const wrap = document.getElementById('chat-messages');
+        const div = document.createElement('div');
+        div.className = 'chat-typing-wrap';
+        div.id = 'typing-indicator';
+        div.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
+        wrap.appendChild(div);
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      function hideTyping() {
+        const el = document.getElementById('typing-indicator');
+        if (el) el.remove();
+      }
+
+      function chatSend() {
+        if (typing) return;
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        addMsg(text, 'user');
+        typing = true;
+        document.getElementById('chat-send-btn').disabled = true;
+        showTyping();
+        const delay = 700 + Math.random() * 800;
+        setTimeout(() => {
+          hideTyping();
+          addMsg(getReply(text), 'bot');
+          typing = false;
+          document.getElementById('chat-send-btn').disabled = false;
+          input.focus();
+        }, delay);
+      }
+
+      function toggleChat() {
+        opened = !opened;
+        const panel  = document.getElementById('chat-panel');
+        const iconO  = document.getElementById('chat-icon-open');
+        const iconC  = document.getElementById('chat-icon-close');
+        const notif  = document.getElementById('chat-notif');
+
+        if (opened) {
+          panel.classList.remove('hidden');
+          iconO.style.display = 'none';
+          iconC.style.display = '';
+          notif.style.display = 'none';
+          if (!welcomed) {
+            welcomed = true;
+            setTimeout(() => {
+              addMsg('Bonjour ! Je suis l\'assistant virtuel de Monsef.\nPosez-moi vos questions sur ses compétences, projets, formation ou comment le contacter !\n\nTapez "help" pour voir toutes les commandes disponibles.', 'bot');
+            }, 250);
+          }
+          document.getElementById('chat-input').focus();
+        } else {
+          panel.classList.add('hidden');
+          iconO.style.display = '';
+          iconC.style.display = 'none';
+        }
+      }
+
+      window.chatSend = chatSend;
+      window.toggleChat = toggleChat;
+
+      document.getElementById('chat-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); }
+      });
+    })();
+  </script>
+</body>
+</html>
